@@ -223,27 +223,137 @@ Une fois le serveur lancé, vérifiez :
 
 ### Étape 2 : Initialiser Git Localement
 
+**2 Options Disponibles :**
+
+#### **OPTION A : Ligne de Commande (PowerShell)**
+
+⚠️ **Important** : Toutes les commandes commencent par `git` !
+
 ```bash
-# Ouvrez PowerShell/Terminal dans le dossier projet
+# 1. Ouvrez PowerShell/Terminal dans le dossier projet
 cd C:\Users\GIGABYTE\Documents\projet
 
-# Initialiser Git
+# 2. Initialiser Git (créer le dépôt local)
 git init
 
-# Ajouter tous les fichiers
+# 3. Ajouter tous les fichiers
 git add .
 
-# Créer le premier commit
+# 4. Créer le premier commit
 git commit -m "Initial commit: CyberGuard site et extension"
 
-# Ajouter le dépôt distant (remplacez USERNAME par votre username)
+# 5. Ajouter le dépôt distant
+# ⚠️ REMPLACEZ USERNAME par votre nom d'utilisateur GitHub !
 git remote add origin https://github.com/USERNAME/cyberguard-awareness.git
 
-# Renommer la branche en "main"
+# 6. Renommer la branche en "main"
 git branch -M main
 
-# Pusher vers GitHub
+# 7. Pusher vers GitHub (envoyer le code)
 git push -u origin main
+```
+
+⚠️ **Erreur courante** :
+```
+❌ remote add origin ...
+✅ git remote add origin ...
+```
+Assurez-vous que chaque ligne commence par `git` !
+
+---
+
+#### **OPTION B : Git GUI (Interface Graphique) ⭐ RECOMMANDÉ POUR DÉBUTANTS**
+
+Si vous avez **Git GUI** installé, c'est beaucoup plus facile !
+
+##### **Étape 1 : Initialiser le Dépôt**
+
+```
+1. Clic droit sur le dossier C:\Users\GIGABYTE\Documents\projet
+2. Menu contextuel → "Git GUI Here"
+OU double-cliquez sur git-gui.exe
+3. Une fenêtre s'ouvre
+4. Cliquez "Create New Repository"
+5. Chemin : C:\Users\GIGABYTE\Documents\projet
+6. Cliquez "Create"
+```
+
+✅ Git initialise le dépôt local automatiquement !
+
+##### **Étape 2 : Ajouter Tous les Fichiers**
+
+```
+1. Fenêtre Git GUI → Panneau gauche "Untracked Files"
+2. Sélectionnez TOUS les fichiers (Ctrl+A)
+3. Cliquez sur chaque fichier → Bouton "Stage Changed"
+4. Les fichiers passent à "Staged Changes"
+```
+
+✅ Ou plus simple : Git GUI → Menu "Commit" → "Stage All"
+
+##### **Étape 3 : Créer le Premier Commit**
+
+```
+1. Panneau droit → Champ "Commit Message"
+2. Écrivez : "Initial commit: CyberGuard site et extension"
+3. Cliquez bouton "Commit"
+```
+
+✅ Premier commit créé !
+
+##### **Étape 4 : Ajouter le Dépôt GitHub**
+
+```
+1. Menu Git GUI → "Remote" → "Add"
+2. Remote Name : "origin"
+3. Repository URL : https://github.com/USERNAME/cyberguard-awareness.git
+   (Remplacez USERNAME par votre nom d'utilisateur GitHub)
+4. Cliquez "Add"
+```
+
+✅ Dépôt distant configuré !
+
+##### **Étape 5 : Envoyer le Code sur GitHub**
+
+```
+1. Menu Git GUI → "Remote" → "Push"
+2. Sélectionnez "origin" dans la liste
+3. Branch : "main"
+4. Cliquez "Push"
+```
+
+✅ Votre code est maintenant sur GitHub !
+
+---
+
+**Exemple Visuel Git GUI :**
+
+```
+┌─────────────────────────────────┐
+│ Git GUI                         │
+├─────────────────────────────────┤
+│ [File] [Edit] [Commit] [Remote] │
+├─────────────────────────────────┤
+│ Untracked Files:    Staged:     │
+│ ├─ index.html      ├─ index.html│
+│ ├─ style.css       ├─ style.css │
+│ ├─ quiz.html       ├─ quiz.html │
+│                                   │
+│ [Stage All] [Unstage All]         │
+├─────────────────────────────────┤
+│ Message: Initial commit...        │
+│ [Commit]                          │
+└─────────────────────────────────┘
+```
+
+---
+
+**Avec Git GUI c'est BEAUCOUP plus simple !** ✨
+
+**Exemple concret :**
+```bash
+# Si votre username GitHub est "jean-dupont"
+Repository URL : https://github.com/jean-dupont/cyberguard-awareness.git
 ```
 
 ### Étape 3 : Activer GitHub Pages
@@ -270,7 +380,7 @@ git push -u origin main
 
 ### 🔄 Mettre à Jour le Site
 
-Chaque modification :
+#### **Avec PowerShell :**
 ```bash
 # Depuis votre dossier projet
 git add .
@@ -278,7 +388,18 @@ git commit -m "Description de la modification"
 git push
 ```
 
-GitHub Pages se met à jour automatiquement après ~1 minute.
+#### **Avec Git GUI :**
+
+```
+1. Ouvrez Git GUI (clic droit → Git GUI Here)
+2. Menu "Commit" → "Stage All"
+3. Écrivez le message de modification
+4. Cliquez "Commit"
+5. Menu "Remote" → "Push"
+6. Cliquez "Push"
+```
+
+✅ Votre site est mis à jour automatiquement après ~1 minute !
 
 ---
 
