@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🛡️ CyberGuard - Site de Sensibilisation aux Cyberattaques
 
 Site web statique éducatif destiné aux étudiants et lycéens pour apprendre les principaux risques de cybersécurité et les bonnes pratiques.
@@ -128,3 +129,7 @@ Ce site est à titre éducatif. Pour des conseils approfondis:
 ---
 
 **Créé en 2026** | Sensibilisation aux cybermenaces pour tous | 🛡️ Protégez-vous en ligne !
+=======
+# cyberguard-awareness
+Sensibilisation aux cyberattaques
+>>>>>>> 01c13a2dfc0f4d6a9ab983c55245d30ef3e57b8c
