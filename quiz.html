@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz de cybersécurité avec 10 questions pour tester tes connaissances en temps réel.">
+  <title>Quiz Cybersécurité - CyberGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f172a' width='100' height='100'/><path fill='%233b82f6' d='M50 20C33.4 20 20 33.4 20 50s13.4 30 30 30 30-13.4 30-30-13.4-30-30-30zm0 55c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z'/><path fill='%2310b981' d='M50 40c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z'/></svg>">
+  <style>
+    /* Styles spécifiques au quiz */
+    .quiz-progress {
+      width: 100%;
+      height: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 10px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.3s ease;
+      border-radius: 10px;
+    }
+
+    .quiz-counter {
+      text-align: center;
+      color: #3b82f6;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.05));
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .question-card.answered {
+      border-color: var(--color-accent-green);
+    }
+
+    .question-card h3 {
+      color: var(--color-light-text);
+      font-size: 18px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(59, 130, 246, 0.05);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .quiz-option:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--color-accent-blue);
+    }
+
+    .quiz-option input[type="radio"] {
+      margin-top: 4px;
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      accent-color: var(--color-accent-green);
+    }
+
+    .quiz-option input[type="radio"]:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .quiz-option label {
+      cursor: pointer;
+      flex: 1;
+      color: var(--color-secondary-text);
+      line-height: 1.5;
+    }
+
+    .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--color-accent-green);
+    }
+
+    .quiz-option.correct label {
+      color: var(--color-accent-green);
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+    }
+
+    .quiz-option.incorrect label {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .feedback.correct {
+      background: rgba(16, 185, 129, 0.15);
+      border-left-color: var(--color-accent-green);
+      color: var(--color-accent-green);
+    }
+
+    .feedback.incorrect {
+      background: rgba(239, 68, 68, 0.15);
+      border-left-color: #ef4444;
+      color: #ef4444;
+    }
+
+    .feedback-text {
+      margin-top: 8px;
+      color: var(--color-secondary-text);
+      font-size: 14px;
+    }
+
+    .quiz-results {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15));
+      border: 2px solid var(--color-accent-green);
+      border-radius: 20px;
+      padding: 50px 30px;
+      text-align: center;
+      margin-bottom: 30px;
+      display: none;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .quiz-results.show {
+      display: block;
+    }
+
+    .quiz-results h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: var(--color-accent-green);
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-green));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      font-size: 48px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+
+    .score-text {
+      color: var(--color-secondary-text);
+      margin-bottom: 30px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .quiz-message {
+      font-size: 20px;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .message-debutant {
+      color: #ef4444;
+    }
+
+    .message-intermediaire {
+      color: var(--color-accent-blue);
+    }
+
+    .message-expert {
+      color: var(--color-accent-green);
+    }
+
+    .quiz-form {
+      display: none;
+    }
+
+    .quiz-form.show {
+      display: block;
+    }
+
+    .btn-restart {
+      margin-top: 20px;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .quiz-nav button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: #475569;
+    }
+
+    .quiz-nav button:disabled:hover {
+      background-color: #475569;
+      border-color: #64748b;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      .question-card {
+        padding: 20px;
+      }
+
+      .quiz-results {
+        padding: 30px 20px;
+      }
+
+      .quiz-results h2 {
+        font-size: 28px;
+      }
+
+      .score-circle {
+        width: 120px;
+        height: 120px;
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span>🛡️</span>
+        CyberGuard
+      </a>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="threats.html">Menaces</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="tips.html">Conseils</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <main>
+    <!-- SECTION HÉRO -->
+    <section class="hero">
+      <h1>📝 Quiz Cybersécurité - 10 Questions</h1>
+      <p>
+        Testez vos connaissances en cybersécurité ! Répondez aux 10 questions et recevez
+        un feedback immédiat. Découvrez votre niveau débutant, intermédiaire ou expert.
+      </p>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <div class="quiz-container">
+      <!-- Barre de progression -->
+      <div class="quiz-counter">Question <span id="current-question">1</span> / 10</div>
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="progress-bar" style="width: 0%;"></div>
+      </div>
+
+      <!-- Résultats -->
+      <div class="quiz-results" id="quiz-results">
+        <h2>🎉 Quiz Terminé !</h2>
+        <div class="score-circle" id="score-display">0/10</div>
+        <div id="message-result" class="quiz-message"></div>
+        <div class="score-text" id="score-text"></div>
+        <button class="btn btn-restart" onclick="location.reload()">
+          Recommencer le Quiz 🔄
+        </button>
+      </div>
+
+      <!-- Formulaire du quiz -->
+      <form class="quiz-form show" id="quiz-form">
+        <!-- Les questions seront générées par JavaScript -->
+      </form>
+
+      <!-- Navigation quiz -->
+      <div class="quiz-nav" id="quiz-nav" style="display: none;">
+        <button type="button" class="btn btn-secondary" id="prev-btn" onclick="previousQuestion()">
+          ← Précédent
+        </button>
+        <button type="button" class="btn" id="next-btn" onclick="nextQuestion()">
+          Suivant →
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION INFO -->
+    <section class="section" style="text-align: center;">
+      <h2>Besoin d'aide avant le quiz ?</h2>
+      <p style="font-size: 16px; color: #cbd5e1; max-width: 600px; margin: 20px auto;">
+        Consultez nos pages de ressources pour réviser les menaces et les bonnes pratiques.
+      </p>
+      <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <a href="threats.html" class="btn btn-secondary">Menaces Cyber</a>
+        <a href="tips.html" class="btn btn-secondary">10 Réflexes</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 CyberGuard - Sensibilisation aux Cyberattaques pour Étudiants</p>
+    <p>Créé pour protéger • Édité par la communauté | <a href="index.html">Retour à l'accueil</a></p>
+  </footer>
+
+  <!-- BOUTON RETOUR EN HAUT -->
+  <button class="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <!-- SCRIPTS -->
+  <script src="script.js"></script>
+  <script>
+    // ===== DONNÉES DU QUIZ =====
+    const quizData = [
+      {
+        question: "Tu reçois un email qui prétend venir de ta banque te demandant de cliquer pour \"confirmer tes données\". Les signes suspects sont :",
+        options: [
+          { text: "L'URL du lien commence par 'https://' donc c'est sûr", correct: false },
+          { text: "L'adresse email de l'expéditeur, l'urgence du message, la demande de données personnelles", correct: true },
+          { text: "Il n'y a pas de signes suspects, les banques envoient toujours ces emails", correct: false },
+          { text: "L'email est écrit en majuscules donc c'est un phishing", correct: false }
+        ],
+        explanation: "Les vrais signes de phishing incluent une adresse suspecte, une urgence artificielle et la demande de données sensibles. Les banques ne demandent JAMAIS vos données par email."
+      },
+      {
+        question: "Quel est le mot de passe le PLUS FORT parmi ces options ?",
+        options: [
+          { text: "MonPrenom1995", correct: false },
+          { text: "password123", correct: false },
+          { text: "K7#mP9!qL2@vR$x", correct: true },
+          { text: "Motdepasse2024", correct: false }
+        ],
+        explanation: "Un bon mot de passe a 12+ caractères avec un mélange de majuscules, minuscules, chiffres et symboles. Les données personnelles et les mots courants ne conviennent pas."
+      },
+      {
+        question: "Tu télécharges une app 'Instagram modifiée' d'un site inconnu. Quel est le principal risque ?",
+        options: [
+          { text: "Aucun risque, les apps piratées valent mieux que les originales", correct: false },
+          { text: "Le malware qui pourrait voler tes identifiants et données bancaires", correct: true },
+          { text: "L'app consommera un peu plus de batterie", correct: false },
+          { text: "Tu vas juste recevoir plus de publicités", correct: false }
+        ],
+        explanation: "Les apps téléchargées depuis des sources non-officielles peuvent contenir des malwares qui volent vos données personnelles, bancaires ou identifiants."
+      },
+      {
+        question: "Qu'est-ce que la vérification à 2 facteurs (2FA) ?",
+        options: [
+          { text: "Un deuxième mot de passe que tu dois créer", correct: false },
+          { text: "Une couche supplémentaire de sécurité : un code envoyé par SMS ou app après ton mot de passe", correct: true },
+          { text: "Une application qui mémorise tous tes mots de passe", correct: false },
+          { text: "Un antivirus supplémentaire à installer", correct: false }
+        ],
+        explanation: "La 2FA ajoute une deuxième vérification (SMS, app authenticator) après votre mot de passe. Même si on vole votre password, sans ce 2e facteur on ne peut pas accéder au compte."
+      },
+      {
+        question: "Tu cliques sur un lien d'un email et atterris sur une page où on te demande de te connecter. Que fais-tu ?",
+        options: [
+          { text: "Je me connecte immédiatement avec mon mot de passe", correct: false },
+          { text: "Je vérife l'URL exacte. Si elle ne semble pas officielle, je ne rentre rien", correct: true },
+          { text: "Je me connecte avec un mot de passe temporaire", correct: false },
+          { text: "Je remplis le formulaire avec de fausses données pour vérifier", correct: false }
+        ],
+        explanation: "Avant de vous connecter, vérifiez l'URL exacte. Les pages de phishing ressemblent aux vrais sites mais l'URL est légèrement différente (ex: 'g00gle.com' au lieu de 'google.com')."
+      },
+      {
+        question: "Quel conseil est INCORRECT pour sécuriser tes comptes importance ?",
+        options: [
+          { text: "Activer la double authentification 2FA", correct: false },
+          { text: "Utiliser le même mot de passe pour tous tes comptes (c'est plus facile)", correct: true },
+          { text: "Changer tes mots de passe tous les 3-6 mois", correct: false },
+          { text: "Utiliser un gestionnaire de mots de passe", correct: false }
+        ],
+        explanation: "N'UTILISEZ JAMAIS le même mot de passe pour plusieurs comptes ! Si l'un est compromis, tous vos comptes sont à risque. Utilisez des mots de passe UNIQUES et forts."
+      },
+      {
+        question: "Tu reçois un message sur les réseaux d'un 'nouvel ami' qui veut vite te faire transférer de l'argent. C'est probablement :",
+        options: [
+          { text: "Une personne honnête qui a besoin d'aide rapide", correct: false },
+          { text: "Une arnaque (ingénierie sociale ou escroquerie)", correct: true },
+          { text: "Un message de confiance, ils se sont 'présentés' en ami", correct: false },
+          { text: "Un test pour vérifier la solidité de ton amitié", correct: false }
+        ],
+        explanation: "Les arnaqueurs se font passer pour des amis ou créent de faux profils pour vous faire envoyer de l'argent. N'envoyez JAMAIS d'argent à quelqu'un que vous ne connaissez pas vraiment."
+      },
+      {
+        question: "Quel est le risque d'utiliser le Wi-Fi public d'un café sans VPN ?",
+        options: [
+          { text: "Aucun risque, les cafés sont des endroits sûrs", correct: false },
+          { text: "Un hacker sur le même réseau pourrait voir tes données non chiffrées (emails, identifiants)", correct: true },
+          { text: "Ta batterie se décharge plus vite", correct: false },
+          { text: "Seulement si tu te connectes à ton email", correct: false }
+        ],
+        explanation: "Sur Wi-Fi public non sécurisé, les données non chiffrées (emails, mots de passe) peuvent être interceptées. Utilisez un VPN ou n'accédez qu'à des sites HTTPS."
+      },
+      {
+        question: "Qu'est-ce qu'un ransomware fait principalement ?",
+        options: [
+          { text: "Il ralentit ton ordinateur un peu", correct: false },
+          { text: "Il chiffre tes fichiers et demande une rançon pour les déverrouiller", correct: true },
+          { text: "Il rend juste tes photos moins nettes", correct: false },
+          { text: "Il envoie des publicités intempestives", correct: false }
+        ],
+        explanation: "Un ransomware bloque l'accès à vos fichiers en les chiffrant, puis demande une rançon. La meilleure protection est de faire des sauvegardes régulières hors ligne."
+      },
+      {
+        question: "comment reconnaître un lien suspect sur Internet ?",
+        options: [
+          { text: "Le lien commence toujours par 'http:// donc il faut 'https://'", correct: false },
+          { text: "Vérife l'URL avant de cliquer, cherche les fautes, les domaines légèrement modifiés, les raccourcisseurs douteux", correct: true },
+          { text: "Il n'y a pas de façon de reconnaître les liens suspects", correct: false },
+          { text: "Tous les liens bleus sont sûrs", correct: false }
+        ],
+        explanation: "Avant de cliquer, survolez le lien pour voir l'URL réelle. Cherchez les signes : domaines mal orthographiés, raccourcisseurs (bit.ly), protocole 'http' au lieu de 'https'."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answers = [];
+
+    // ===== INITIALISER LE QUIZ =====
+    function initQuiz() {
+      answers = new Array(quizData.length).fill(null);
+      displayQuestion();
+    }
+
+    // ===== AFFICHER UNE QUESTION =====
+    function displayQuestion() {
+      const form = document.getElementById('quiz-form');
+      const data = quizData[currentQuestion];
+      const quizNav = document.getElementById('quiz-nav');
+      const questionAnswered = answers[currentQuestion] !== null;
+
+      let html = `<div class="question-card" id="question-card" ${questionAnswered ? 'class="question-card answered"' : ''}>
+        <h3>${data.question}</h3>
+        <div class="quiz-options">`;
+
+      data.options.forEach((option, index) => {
+        const isChecked = answers[currentQuestion] === index ? 'checked' : '';
+        const isDisabled = questionAnswered ? 'disabled' : '';
+        html += `
+          <div class="quiz-option ${questionAnswered && answers[currentQuestion] === index ? (option.correct ? 'correct' : 'incorrect') : ''}">
+            <input type="radio" id="option-${index}" name="answer" value="${index}" ${isChecked} ${isDisabled}>
+            <label for="option-${index}">${option.text}</label>
+          </div>`;
+      });
+
+      html += '</div>';
+
+      // Ajouter le feedback si la question est déjà répondue
+      if (questionAnswered) {
+        const selectedIndex = answers[currentQuestion];
+        const isCorrect = data.options[selectedIndex].correct;
+        const feedbackClass = isCorrect ? 'correct' : 'incorrect';
+        const feedbackIcon = isCorrect ? '✓' : '✗';
+
+        html += `<div class="feedback ${feedbackClass} show">
+          <strong>${feedbackIcon} ${isCorrect ? 'Correct !' : 'Incorrect'}</strong>
+          <div class="feedback-text">${data.explanation}</div>
+        </div>`;
+      }
+
+      form.innerHTML = html;
+
+      // Mettre à jour le compteur
+      document.getElementById('current-question').textContent = currentQuestion + 1;
+      document.getElementById('progress-bar').style.width = ((currentQuestion + 1) / quizData.length) * 100 + '%';
+
+      // Afficher ou masquer la barre de navigation selon si la question est répondue
+      if (questionAnswered) {
+        quizNav.style.display = 'flex';
+        // Désactiver le bouton Précédent s'il n'y a pas de question avant
+        document.getElementById('prev-btn').disabled = currentQuestion === 0;
+        // Désactiver le bouton Suivant si c'est la dernière question
+        document.getElementById('next-btn').disabled = false;
+      } else {
+        quizNav.style.display = 'none';
+      }
+
+      // Ajouter les écouteurs d'événement UNE SEULE FOIS (délégation d'événement)
+      const options = document.querySelectorAll('.quiz-option input[type="radio"]');
+      options.forEach((option) => {
+        // Retirer les anciens écouteurs en clonant l'élément
+        const newOption = option.cloneNode(true);
+        option.parentNode.replaceChild(newOption, option);
+        
+        // Ajouter le nouvel écouteur
+        newOption.addEventListener('change', (e) => {
+          selectAnswer(parseInt(e.target.value));
+        });
+      });
+    }
+
+    // ===== SÉLECTIONNER UNE RÉPONSE =====
+    function selectAnswer(index) {
+      // Enregistrer la réponse
+      answers[currentQuestion] = index;
+
+      // Afficher immédiatement le feedback et les boutons
+      displayQuestion();
+
+      // Scroll vers la question pour voir le feedback
+      setTimeout(() => {
+        document.getElementById('question-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    // ===== QUESTION SUIVANTE =====
+    function nextQuestion() {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        displayQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // ===== QUESTION PRÉCÉDENTE =====
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        displayQuestion();
+      }
+    }
+
+    // ===== AFFICHER LES RÉSULTATS =====
+    function showResults() {
+      // Calculer le score
+      score = 0;
+      answers.forEach((answerIndex, questionIndex) => {
+        if (answerIndex !== null && quizData[questionIndex].options[answerIndex].correct) {
+          score++;
+        }
+      });
+
+      const percentage = Math.round((score / quizData.length) * 100);
+      let message = '';
+      let messageClass = '';
+
+      if (score <= 4) {
+        message = '🚀 Début prometteur ! Tu es un DÉBUTANT en cybersécurité. Continue à apprendre - tu feras mieux !';
+        messageClass = 'message-debutant';
+      } else if (score <= 7) {
+        message = '👍 Bien joué ! Tu es au niveau INTERMÉDIAIRE. Continue ta formation pour devenir expert !';
+        messageClass = 'message-intermediaire';
+      } else {
+        message = '🏆 Excellent ! Tu es un EXPERT en cybersécurité. Partage tes connaissances avec tes amis !';
+        messageClass = 'message-expert';
+      }
+
+      // Afficher les résultats
+      document.getElementById('quiz-results').classList.add('show');
+      document.getElementById('quiz-form').classList.remove('show');
+      document.getElementById('quiz-nav').style.display = 'none';
+      document.getElementById('score-display').textContent = score + '/10';
+      document.getElementById('message-result').textContent = message;
+      document.getElementById('message-result').className = 'quiz-message ' + messageClass;
+
+      let scoreText = `Vous avez obtenu ${score} bonnes réponses sur ${quizData.length} questions (${percentage}%).<br>`;
+      if (score <= 4) {
+        scoreText += 'Lisez nos guides sur les menaces et les bonnes pratiques pour améliorer vos connaissances !';
+      } else if (score <= 7) {
+        scoreText += 'Vous maîtrisez les bases. Approfondissez vos connaissances avec nos ressources avancées.';
+      } else {
+        scoreText += 'Vous avez une excellente compréhension des cybermenaces. Vous êtes un expert !';
+      }
+      document.getElementById('score-text').innerHTML = scoreText;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialiser le quiz au chargement
+    window.addEventListener('load', function () {
+      initQuiz();
+    });
+  </script>
+</body>
+
+</html>

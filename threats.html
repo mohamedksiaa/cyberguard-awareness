@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Découvrez les 4 principales cybermenaces pour les étudiants: phishing, ransomware, malware et ingénierie sociale.">
+  <title>Les Menaces - CyberGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f172a' width='100' height='100'/><path fill='%233b82f6' d='M50 20C33.4 20 20 33.4 20 50s13.4 30 30 30 30-13.4 30-30-13.4-30-30-30zm0 55c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z'/><path fill='%2310b981' d='M50 40c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z'/></svg>">
+</head>
+
+<body>
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span>🛡️</span>
+        CyberGuard
+      </a>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="threats.html">Menaces</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="tips.html">Conseils</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <main>
+    <!-- SECTION HÉRO -->
+    <section class="hero">
+      <h1>⚠️ Les Principales Cybermenaces</h1>
+      <p>
+        Comprendre les tactiques des cybercriminels est essentiel pour te protéger. Découvre
+        les 4 principales menaces qui ciblent les étudiants et comment les éviter.
+      </p>
+    </section>
+
+    <!-- ===== MENACE 1: PHISHING ===== -->
+    <section class="section">
+      <h2>Phishing - L'arnaque par email</h2>
+      <div class="cards-container">
+        <div class="card" data-threat="phishing">
+          <!-- Icône SVG personnalisée -->
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <!-- Enveloppe -->
+              <rect x="15" y="30" width="70" height="40" fill="none" stroke="currentColor" stroke-width="2"
+                rx="3" />
+              <!-- Rabat -->
+              <path d="M 15 30 L 50 50 L 85 30" fill="none" stroke="currentColor" stroke-width="2" />
+              <!-- Hameçon -->
+              <path d="M 70 15 Q 75 25 70 35" fill="none" stroke="#ef4444" stroke-width="2" />
+              <circle cx="70" cy="35" r="2" fill="#ef4444" />
+            </svg>
+          </div>
+
+          <h3>Qu'est-ce que le Phishing ?</h3>
+
+          <p>
+            <strong>Le phishing est une arnaque par email ou SMS</strong> où les pirates se font passer pour
+            une personne ou une organisation de confiance pour te voler tes identifiants ou tes données
+            personnelles.
+          </p>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #f1f5f9;">📧 Exemple concret :</strong>
+            <p style="font-size: 14px; margin-top: 8px;">
+              Tu reçois un email qui ressemble exactement à celui de ton université. L'email dit :
+              <em>"Votre compte a été suspendu. Cliquez ici pour vérifier votre identité immédiatement."</em>
+              En cliquant, tu arrives sur une fausse page qui te demande ton email et ton mot de passe. Les
+              pirates récupèrent alors tes identifiants !
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #10b981;">Comment te protéger ?</strong>
+            <ul>
+              <li>Vérife toujours l'adresse email de l'expéditeur (attention aux petites différences)</li>
+              <li>Cherche les signes suspects : fautes d'orthographe, mise en page bizarre</li>
+              <li>Ne clique jamais sur les liens d'emails suspects</li>
+              <li>Accède aux sites importants en tapant l'URL directement dans la barre d'adresse</li>
+              <li>Si c'est urgent, contacte directement l'organisation par un numéro officiel</li>
+              <li>Signale les emails suspects à ton fournisseur</li>
+            </ul>
+          </div>
+
+          <button class="btn" style="width: 100%; margin-top: 20px; cursor: pointer;">
+            Cliquez pour plus de détails
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENACE 2: RANSOMWARE ===== -->
+    <section class="section">
+      <h2>Ransomware - Le virus bloqueur</h2>
+      <div class="cards-container">
+        <div class="card" data-threat="ransomware">
+          <!-- Icône SVG -->
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <!-- Document avec cadenas -->
+              <rect x="20" y="20" width="50" height="60" fill="none" stroke="currentColor" stroke-width="2"
+                rx="2" />
+              <!-- Contenu fissuré -->
+              <line x1="25" y1="35" x2="65" y2="35" stroke="currentColor" stroke-width="1" />
+              <line x1="25" y1="45" x2="65" y2="45" stroke="currentColor" stroke-width="1" />
+              <line x1="25" y1="55" x2="60" y2="55" stroke="currentColor" stroke-width="1" />
+              <!-- Cadenas rouge -->
+              <rect x="35" y="25" width="30" height="25" fill="none" stroke="#ef4444" stroke-width="2"
+                rx="3" />
+              <circle cx="50" cy="52" r="3" fill="#ef4444" />
+            </svg>
+          </div>
+
+          <h3>Qu'est-ce que le Ransomware ?</h3>
+
+          <p>
+            <strong>Un ransomware est un logiciel malveillant qui bloque l'accès à tes fichiers</strong> (photos,
+            documents, vidéos) en les chiffrant. Les pirates demandent puis une rançon pour te les rendre.
+          </p>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #f1f5f9;">🔐 Exemple concret :</strong>
+            <p style="font-size: 14px; margin-top: 8px;">
+              Tu télécharges un fichier ou cliques sur un lien. Soudain, tu ne peux plus accéder à tes fichiers
+              importants. Un message apparît : <em>"Tes fichiers sont chiffrés. Paie 500€ en cryptocurrency pour
+                les récupérer."</em> Tes travaux universitaires sont bloqués !
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #10b981;">Comment te protéger ?</strong>
+            <ul>
+              <li>Télécharge les fichiers uniquement depuis des sources officielles et de confiance</li>
+              <li>Ne clique pas sur les pièces jointes d'emails suspects</li>
+              <li>Utilise un antivirus à jour et un firewall</li>
+              <li>Fais des sauvegardes régulières de tes fichiers importants</li>
+              <li>Stocke tes sauvegardes hors ligne ou sur le cloud sécurisé</li>
+              <li>Maintiens ton système d'exploitation à jour</li>
+            </ul>
+          </div>
+
+          <button class="btn" style="width: 100%; margin-top: 20px; cursor: pointer;">
+            Cliquez pour plus de détails
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENACE 3: MALWARE ===== -->
+    <section class="section">
+      <h2>Malware - Le logiciel nuisible</h2>
+      <div class="cards-container">
+        <div class="card" data-threat="malware">
+          <!-- Icône SVG -->
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <!-- Téléphone/Appareil -->
+              <rect x="25" y="20" width="50" height="60" fill="none" stroke="currentColor" stroke-width="2"
+                rx="3" />
+              <!-- Écran -->
+              <rect x="30" y="25" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" />
+              <!-- Virus -->
+              <circle cx="50" cy="45" r="6" fill="#ef4444" />
+              <circle cx="40" cy="35" r="3" fill="#ef4444" />
+              <circle cx="60" cy="35" r="3" fill="#ef4444" />
+              <circle cx="40" cy="55" r="3" fill="#ef4444" />
+              <circle cx="60" cy="55" r="3" fill="#ef4444" />
+            </svg>
+          </div>
+
+          <h3>Qu'est-ce que le Malware ?</h3>
+
+          <p>
+            <strong>Un malware (logiciel malveillant) est un programme conçu pour endommager ou prendre
+              le contrôle de ton appareil.</strong> Il peut voler tes données, surveiller ce que tu fais ou
+            même paralyser ton ordinateur.
+          </p>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #f1f5f9;">🖥️ Exemple concret :</strong>
+            <p style="font-size: 14px; margin-top: 8px;">
+              Tu télécharges une application "gratuite" d'un site douteux ou tu installes une extension
+              de navigateur piratée. Discrètement, le malware enregistre tes frappes clavier et capture
+              tes identifiants bancaires. Les pirates vident ton compte !
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #10b981;">Comment te protéger ?</strong>
+            <ul>
+              <li>Télécharge les apps uniquement depuis les stores officiels (App Store, Google Play, etc.)</li>
+              <li>Vérife les critiques et les permissions demandées par les applications</li>
+              <li>Installe un antivirus réputé et tiens-le à jour</li>
+              <li>Ne visite pas des sites web suspects ou illégaux</li>
+              <li>Utilise un navigateur à jour avec des extensions de sécurité</li>
+              <li>Active les mises à jour automatiques de tes systèmes et applications</li>
+            </ul>
+          </div>
+
+          <button class="btn" style="width: 100%; margin-top: 20px; cursor: pointer;">
+            Cliquez pour plus de détails
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENACE 4: INGÉNIERIE SOCIALE ===== -->
+    <section class="section">
+      <h2>Ingénierie Sociale - La manipulation</h2>
+      <div class="cards-container">
+        <div class="card" data-threat="social-engineering">
+          <!-- Icône SVG -->
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+              <!-- Deux profils -->
+              <circle cx="35" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M 27 40 Q 27 45 35 45 Q 43 45 43 40" fill="none" stroke="currentColor" stroke-width="2" />
+
+              <circle cx="65" cy="30" r="8" fill="none" stroke="#ef4444" stroke-width="2" />
+              <path d="M 57 40 Q 57 45 65 45 Q 73 45 73 40" fill="none" stroke="#ef4444" stroke-width="2" />
+
+              <!-- Flèches bidirectionnelles -->
+              <path d="M 45 50 L 55 50" fill="none" stroke="currentColor" stroke-width="2" />
+              <polygon points="55,50 50,47 50,53" fill="currentColor" />
+              <path d="M 55 60 L 45 60" fill="none" stroke="#ef4444" stroke-width="2" />
+              <polygon points="45,60 50,63 50,57" fill="#ef4444" />
+            </svg>
+          </div>
+
+          <h3>Qu'est-ce que l'Ingénierie Sociale ?</h3>
+
+          <p>
+            <strong>L'ingénierie sociale est la manipulation psychologique pour te faire divulguer
+              des informations confidentielles.</strong> Les pirates jouent sur tes émotions (confiance, peur,
+            urgence) plutôt que sur des failles technologiques.
+          </p>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #f1f5f9;">👤 Exemple concret :</strong>
+            <p style="font-size: 14px; margin-top: 8px;">
+              Un faux ami te contacte sur les réseaux sociaux. Il sympathise avec toi, gagne ta confiance
+              progressivement. Après quelques semaines, il te demande : <em>"Au fait, c'est quoi le mot de passe
+                de ta boîte email pour que tu puisses te faire redémarrer les codes de confirmation ?"</em>.
+              Sans le savoir, tu as donné accès à ton compte !
+            </p>
+          </div>
+
+          <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 15px; margin-top: 15px;">
+            <strong style="color: #10b981;">Comment te protéger ?</strong>
+            <ul>
+              <li>Ne partage jamais tes mots de passe ou codes de confirmation, même avec tes proches</li>
+              <li>Sois méfiant des demandes soudaines d'informations personnelles</li>
+              <li>Vérifie l'identité des gens avant de faire confiance</li>
+              <li>Pose des questions si quelque chose semble étrange ou urgent</li>
+              <li>Ne crois pas tout ce que tu lis en ligne (photos, histoires)</li>
+              <li>Utilise la vérification à 2 facteurs pour rendre tes comptes plus sûrs</li>
+            </ul>
+          </div>
+
+          <button class="btn" style="width: 100%; margin-top: 20px; cursor: pointer;">
+            Cliquez pour plus de détails
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION COMPARAISON -->
+    <section class="section">
+      <h2>Tableau comparatif des menaces</h2>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+          <thead>
+            <tr style="background: rgba(59, 130, 246, 0.2); border-bottom: 2px solid var(--color-accent-blue);">
+              <th style="padding: 15px; text-align: left; color: var(--color-accent-green);">Menace</th>
+              <th style="padding: 15px; text-align: left; color: var(--color-accent-green);">Vecteur</th>
+              <th style="padding: 15px; text-align: left; color: var(--color-accent-green);">Objectif</th>
+              <th style="padding: 15px; text-align: left; color: var(--color-accent-green);">Difficulté à détecter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
+              <td style="padding: 15px; color: var(--color-accent-blue);">📧 Phishing</td>
+              <td style="padding: 15px;">Email, SMS, réseaux sociaux</td>
+              <td style="padding: 15px;">Voler des identifiants</td>
+              <td style="padding: 15px;">Facile (signes suspects)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
+              <td style="padding: 15px; color: var(--color-accent-blue);">🔐 Ransomware</td>
+              <td style="padding: 15px;">Pièce jointe, téléchargement</td>
+              <td style="padding: 15px;">Bloquer tes fichiers</td>
+              <td style="padding: 15px;">Facile (message ransom)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
+              <td style="padding: 15px; color: var(--color-accent-blue);">🦠 Malware</td>
+              <td style="padding: 15px;">App, extension piratée</td>
+              <td style="padding: 15px;">Voler des données</td>
+              <td style="padding: 15px;">Difficile (furtif)</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
+              <td style="padding: 15px; color: var(--color-accent-blue);">👤 Ingé. Sociale</td>
+              <td style="padding: 15px;">Conversation, relation</td>
+              <td style="padding: 15px;">Manipuler et convaincre</td>
+              <td style="padding: 15px;">Très difficile (subtil)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION APPEL À L'ACTION -->
+    <section class="section" style="text-align: center;">
+      <h2>Maintenant, tu es informé !</h2>
+      <p style="font-size: 18px; color: #cbd5e1; max-width: 600px; margin: 20px auto;">
+        Teste tes nouvelles connaissances avec notre quiz interactif et vérifie que tu sais repérer ces menaces.
+      </p>
+      <a href="quiz.html" class="btn" style="font-size: 18px; padding: 15px 40px;">
+        Accéder au Quiz 📝
+      </a>
+    </section>
+  </main>
+
+  <!-- ===== MODAL DÉTAILS ===== -->
+  <div class="modal">
+    <div class="modal-content">
+      <button class="modal-close">✕</button>
+      <h3>Détails supplémentaires</h3>
+      <p>Clique sur les cartes ci-dessus pour plus d'informations sur chaque menace.</p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 CyberGuard - Sensibilisation aux Cyberattaques pour Étudiants</p>
+    <p>Créé pour protéger • Édité par la communauté | <a href="index.html">Retour à l'accueil</a></p>
+    <p style="font-size: 13px; margin-top: 15px;">Pour signaler une cyberattaque : Contactez la police
+      cybercriminalité ou CNIL</p>
+  </footer>
+
+  <!-- BOUTON RETOUR EN HAUT -->
+  <button class="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <!-- SCRIPTS -->
+  <script src="script.js"></script>
+</body>
+
+</html>

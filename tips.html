@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="10 réflexes essentiels pour te protéger en ligne. Checklist interactive pour suivre ta progression de cybersécurité.">
+  <title>10 Réflexes - CyberGuard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230f172a' width='100' height='100'/><path fill='%233b82f6' d='M50 20C33.4 20 20 33.4 20 50s13.4 30 30 30 30-13.4 30-30-13.4-30-30-30zm0 55c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z'/><path fill='%2310b981' d='M50 40c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10z'/></svg>">
+  <style>
+    /* Styles spécifiques à la checklist */
+    .checklist-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .progress-section {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.05));
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .progress-bar-wrapper {
+      margin: 25px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: rgba(59, 130, 246, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 10px;
+      width: 0%;
+    }
+
+    .progress-percentage {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--color-accent-green);
+      margin-bottom: 10px;
+    }
+
+    .progress-text {
+      color: var(--color-secondary-text);
+      font-size: 14px;
+    }
+
+    .completion-message {
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid var(--color-accent-green);
+      border-radius: 10px;
+      padding: 20px;
+      color: var(--color-accent-green);
+      font-weight: 600;
+      display: none;
+      animation: popIn 0.5s ease-out;
+      margin-top: 20px;
+    }
+
+    .completion-message.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .checklist {
+      display: grid;
+      gap: 20px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 25px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(16, 185, 129, 0.05));
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--color-accent-blue);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08));
+    }
+
+    .checklist-item.completed {
+      border-color: var(--color-accent-green);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.08));
+    }
+
+    .checklist-checkbox {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 4px;
+      cursor: pointer;
+      accent-color: var(--color-accent-green);
+    }
+
+    .checklist-icon {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-green));
+      border-radius: 10px;
+      font-size: 24px;
+      color: white;
+    }
+
+    .checklist-item.completed .checklist-icon {
+      background: linear-gradient(135deg, var(--color-accent-green), #0ea5e9);
+    }
+
+    .checklist-content {
+      flex: 1;
+      min-size: 0;
+    }
+
+    .checklist-item h3 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+      color: var(--color-light-text);
+      font-weight: 600;
+    }
+
+    .checklist-item.completed h3 {
+      color: var(--color-accent-green);
+      text-decoration: line-through;
+      opacity: 0.9;
+    }
+
+    .checklist-item p {
+      color: var(--color-secondary-text);
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .checklist-item.completed p {
+      color: #0ea5e9;
+      opacity: 0.85;
+    }
+
+    /* Accessibilité */
+    .checklist-item:focus-within {
+      outline: 2px solid var(--color-accent-green);
+      outline-offset: 2px;
+    }
+
+    .checklist-checkbox:focus {
+      outline: 2px solid var(--color-accent-green);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    .tips-section {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.05));
+      border-radius: 15px;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    .tips-section h3 {
+      color: var(--color-accent-blue);
+      margin-bottom: 15px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .tips-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tips-section li {
+      color: var(--color-secondary-text);
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .tips-section li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent-green);
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .progress-section {
+        padding: 20px;
+      }
+
+      .checklist-item {
+        padding: 20px;
+        gap: 15px;
+      }
+
+      .checklist-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+
+      .checklist-item h3 {
+        font-size: 16px;
+      }
+
+      .progress-percentage {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span>🛡️</span>
+        CyberGuard
+      </a>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="threats.html">Menaces</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="tips.html">Conseils</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <main>
+    <!-- SECTION HÉRO -->
+    <section class="hero">
+      <h1>✨ 10 Réflexes Essentiels pour Te Protéger</h1>
+      <p>
+        Découvrez les 10 meilleures pratiques pour sécuriser votre vie numérique.
+        Cochez chaque réflexe au fur et à mesure que vous les intégrez dans votre quotidien !
+      </p>
+    </section>
+
+    <!-- SECTION CHECKLIST -->
+    <div class="checklist-container">
+      <!-- Barre de progression -->
+      <div class="progress-section">
+        <h2 style="margin-top: 0; color: var(--color-accent-green);">Votre Progression</h2>
+        <div class="progress-percentage" id="progress-percent">0%</div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <div class="progress-text" id="progress-text">0 sur 10 réflexes adoptés</div>
+        </div>
+        <div class="completion-message" id="completion-message" role="status">
+          🎉 Bravo ! Tu as validé tous les 10 réflexes de sécurité ! Tu es maintenant protégé en ligne !
+        </div>
+      </div>
+
+      <!-- Formulaire checklist -->
+      <form class="checklist" id="checklist-form" aria-label="Checklist des réflexes de cybersécurité">
+        <!-- Réflexe 1 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip1" aria-label="Créer des mots de passe forts et uniques">
+          <div class="checklist-icon">🔑</div>
+          <div class="checklist-content">
+            <h3>Créer des mots de passe forts et uniques</h3>
+            <p>Utilisez au minimum 12 caractères avec majuscules, minuscules, chiffres et symboles. Un mot de passe différent pour chaque compte important.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment faire :</h4>
+              <ul>
+                <li>Utilisez un gestionnaire de mots de passe (Bitwarden, 1Password)</li>
+                <li>Créez une phrase et utilisez les premières lettres</li>
+                <li>Changez vos mots de passe tous les 3-6 mois</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 2 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip2" aria-label="Activer la double authentification 2FA">
+          <div class="checklist-icon">✅</div>
+          <div class="checklist-content">
+            <h3>Activer la double authentification (2FA)</h3>
+            <p>Ajoutez une couche de sécurité supplémentaire via SMS, app authenticator ou email. Même si votre mot de passe est volé, votre compte reste protégé.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment faire :</h4>
+              <ul>
+                <li>Activez sur vos comptes importants (email, banque, université)</li>
+                <li>Préférez les apps authenticator au SMS (plus sûr)</li>
+                <li>Sauvegardez vos codes de secours dans un endroit sûr</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 3 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip3" aria-label="Maintenir votre système d'exploitation à jour">
+          <div class="checklist-icon">🔄</div>
+          <div class="checklist-content">
+            <h3>Maintenir votre système d'exploitation à jour</h3>
+            <p>Les mises à jour corrigent les failles de sécurité qui pourraient être exploitées par les hackers. C'est gratuit et c'est votre meilleure protection !</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment faire :</h4>
+              <ul>
+                <li>Activez les mises à jour automatiques si possible</li>
+                <li>Mettez à jour aussi votre navigateur et vos apps régulièrement</li>
+                <li>Redémarrez votre appareil après les mises à jour importantes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 4 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip4" aria-label="Vérifier avant de cliquer sur des liens suspects">
+          <div class="checklist-icon">🔍</div>
+          <div class="checklist-content">
+            <h3>Vérifier les liens avant de cliquer</h3>
+            <p>Les liens de phishing ressemblent souvent à des liens légitimes mais vers des faux sites. Survolez le lien pour voir l'URL réelle avant de cliquer.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Red flags à chercher :</h4>
+              <ul>
+                <li>Domaines mal orthographiés (g00gle.com au lieu de google.com)</li>
+                <li>Raccourcisseurs de liens douteux (bit.ly, tinyurl)</li>
+                <li>URLs commençant par 'http://' au lieu de 'https://'</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 5 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip5" aria-label="Éviter les Wi-Fi publics sans VPN">
+          <div class="checklist-icon">📡</div>
+          <div class="checklist-content">
+            <h3>Éviter les Wi-Fi publics sans protection</h3>
+            <p>Sur un Wi-Fi public non sécurisé, un hacker peut intercepter vos données (emails, identifiants). Utilisez un VPN ou restez sur les sites HTTPS seulement.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment faire :</h4>
+              <ul>
+                <li>Utilisez un VPN fiable (ExpressVPN, NordVPN, ProtonVPN)</li>
+                <li>Évitez les transactions sensibles sur Wi-Fi public</li>
+                <li>Utilisez un hotspot personnel si vous avez une limite de données</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 6 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip6" aria-label="Ne pas partager ses informations personnelles">
+          <div class="checklist-icon">🔒</div>
+          <div class="checklist-content">
+            <h3>Protéger vos informations personnelles</h3>
+            <p>Ne partagez pas votre adresse, numéro de téléphone, numéro d'identité ou données bancaires en ligne. Les cybercriminels utilisent ces infos pour l'usurpation d'identité.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">À ne jamais partager :</h4>
+              <ul>
+                <li>Votre numéro de sécurité sociale ou d'identification</li>
+                <li>Vos coordonnées bancaires (IBAN, numéro de carte)</li>
+                <li>Votre adresse physique ou numéro de téléphone personnel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 7 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip7" aria-label="Faire des sauvegardes régulières de vos données">
+          <div class="checklist-icon">💾</div>
+          <div class="checklist-content">
+            <h3>Faire des sauvegardes régulières (règle 3-2-1)</h3>
+            <p>Contre les ransomwares : 3 copies de vos données, sur 2 médiums différents, avec 1 hors ligne. Testez que vos sauvegardes fonctionnent vraiment !</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment faire :</h4>
+              <ul>
+                <li>Achetez un disque dur externe crypté</li>
+                <li>Utilisez le cloud (Google Drive, OneDrive, Nextcloud)</li>
+                <li>Programmez des sauvegardes automatiques hebdomadaires</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 8 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip8" aria-label="Utiliser un antivirus à jour">
+          <div class="checklist-icon">🛡️</div>
+          <div class="checklist-content">
+            <h3>Utiliser un antivirus et un firewall à jour</h3>
+            <p>Un bon antivirus détecte et supprime les logiciels malveillants. Le firewall bloque les connexions suspectes. Sur Windows, Windows Defender suffit (gratuit).</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Recommandations :</h4>
+              <ul>
+                <li>Windows : Defender (natif et gratuit) ou Kaspersky</li>
+                <li>Mac : protection native suffisante</li>
+                <li>Scannez régulièrement vos téléchargements</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 9 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip9" aria-label="Sécuriser vos réseaux sociaux">
+          <div class="checklist-icon">👥</div>
+          <div class="checklist-content">
+            <h3>Sécuriser vos réseaux sociaux</h3>
+            <p>Rendez vos profils privés, approuvez les demandes d'ami, cachez votre localisation. Attention aux imposteurs qui se font passer pour quelqu'un d'autre.</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">À faire :</h4>
+              <ul>
+                <li>Paramètres de confidentialité : Profil privé</li>
+                <li>Autorisez les balises avant qu'elles apparaissent</li>
+                <li>Vérifiez les "amis" inconnus avant d'accepter</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réflexe 10 -->
+        <div class="checklist-item">
+          <input type="checkbox" class="checklist-checkbox" id="tip10" aria-label="Signaler les contenus dangereux">
+          <div class="checklist-icon">🚨</div>
+          <div class="checklist-content">
+            <h3>Signaler les contenus dangereux</h3>
+            <p>Si vous recevez un email de phishing, un SMS suspect ou un lien dangereux, signalez-le aux services compétents. Vous aidez à protéger les autres !</p>
+            <div class="tips-section">
+              <h4 style="margin: 0 0 10px 0; color: var(--color-accent-green);">Comment signaler :</h4>
+              <ul>
+                <li>Gmail/Outlook : Marquez comme spam ou phishing</li>
+                <li>Réseaux sociaux : Utilisez les options "Signaler"</li>
+                <li>France : Signalez à la CNIL ou la Gendarmerie cybercriminalité</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- SECTION APPEL À L'ACTION -->
+    <section class="section" style="text-align: center; margin-top: 60px;">
+      <h2>Partagez vos connaissances !</h2>
+      <p style="font-size: 16px; color: #cbd5e1; max-width: 600px; margin: 20px auto;">
+        Vous connaissez maintenant les 10 réflexes essentiels. Partagez ces conseils avec vos amis,
+        votre famille et vos camarades pour créer un internet plus sûr pour tous !
+      </p>
+      <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <a href="threats.html" class="btn btn-secondary">Voir les menaces détaillées</a>
+        <a href="quiz.html" class="btn">Testez le Quiz 📝</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 CyberGuard - Sensibilisation aux Cyberattaques pour Étudiants</p>
+    <p>Créé pour protéger • Édité par la communauté | <a href="index.html">Retour à l'accueil</a></p>
+    <p style="font-size: 13px; margin-top: 15px;">Pour signaler une cyberattaque en France : <a href="#">CNIL</a> ou
+      <a href="#">Gendarmerie Cybercriminalité</a></p>
+  </footer>
+
+  <!-- BOUTON RETOUR EN HAUT -->
+  <button class="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <!-- SCRIPTS -->
+  <script src="script.js"></script>
+  <script>
+    // ===== GESTION DE LA CHECKLIST =====
+    const checkboxes = document.querySelectorAll('.checklist-checkbox');
+    const checklist = document.getElementById('checklist-form');
+    const progressFill = document.getElementById('progress-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressText = document.getElementById('progress-text');
+    const completionMessage = document.getElementById('completion-message');
+
+    // Charger le statut sauvegardé
+    function loadChecklistState() {
+      checkboxes.forEach((checkbox, index) => {
+        const savedState = localStorage.getItem(`tip${index + 1}`);
+        if (savedState === 'true') {
+          checkbox.checked = true;
+          checkbox.closest('.checklist-item').classList.add('completed');
+        }
+      });
+      updateProgress();
+    }
+
+    // Sauvegarder et mettre à jour la progression
+    checkboxes.forEach((checkbox, index) => {
+      checkbox.addEventListener('change', function () {
+        const item = this.closest('.checklist-item');
+        
+        if (this.checked) {
+          item.classList.add('completed');
+          localStorage.setItem(`tip${index + 1}`, 'true');
+        } else {
+          item.classList.remove('completed');
+          localStorage.setItem(`tip${index + 1}`, 'false');
+          completionMessage.classList.remove('show');
+        }
+
+        updateProgress();
+      });
+    });
+
+    // Mettre à jour la barre de progression
+    function updateProgress() {
+      const checkedCount = document.querySelectorAll('.checklist-checkbox:checked').length;
+      const totalCount = checkboxes.length;
+      const percentage = Math.round((checkedCount / totalCount) * 100);
+
+      progressFill.style.width = percentage + '%';
+      progressPercent.textContent = percentage + '%';
+      progressText.textContent = `${checkedCount} sur ${totalCount} réflexes adoptés`;
+
+      progressFill.setAttribute('aria-valuenow', percentage);
+
+      // Afficher le message de félicitations
+      if (checkedCount === totalCount && totalCount > 0) {
+        completionMessage.classList.add('show');
+      }
+    }
+
+    // Charger l'état au démarrage
+    window.addEventListener('load', function () {
+      loadChecklistState();
+    });
+
+    // Accessibilité : permettre la navigation au clavier
+    checkboxes.forEach((checkbox) => {
+      // La navigation est déjà supportée par défaut pour les inputs
+      checkbox.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.checked = !this.checked;
+          this.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

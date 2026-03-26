@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test CyberGuard - Page de Démonstration</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #0a0e1f, #050608);
+      color: #f1f5f9;
+      padding: 40px 20px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { color: #3b82f6; margin-bottom: 30px; text-align: center; }
+    .section {
+      background: rgba(59, 130, 246, 0.1);
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+    .section h2 {
+      color: #10b981;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+    .section p { line-height: 1.6; margin-bottom: 15px; color: #cbd5e1; }
+    .test-form {
+      background: rgba(59, 130, 246, 0.05);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+    }
+    button {
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3); }
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(59, 130, 246, 0.05);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 6px;
+      color: #3b82f6;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .link-list a:hover { background: rgba(59, 130, 246, 0.2); border-color: #10b981; color: #10b981; }
+    .safe { color: #10b981 !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+    .warning { color: #f59e0b !important; border-color: rgba(245, 158, 11, 0.3) !important; }
+    .danger { color: #ef4444 !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+    .code-block {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #3b82f6;
+      padding: 12px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .note {
+      background: rgba(16, 185, 129, 0.1);
+      padding: 12px;
+      border-left: 4px solid #10b981;
+      border-radius: 4px;
+      margin: 15px 0;
+    }
+    .warning-box {
+      background: rgba(245, 158, 11, 0.1);
+      padding: 12px;
+      border-left: 4px solid #f59e0b;
+      border-radius: 4px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛡️ CyberGuard - Page de Démonstration</h1>
+
+    <!-- Section 1 : Test des Formulaires -->
+    <div class="section">
+      <h2>🔐 Formulaire de Test (HTTP)</h2>
+      <p>
+        Cette page est servie en HTTP, ce qui signifie que tout est non-chiffré. 
+        Si vous saisissiez vos identifiants ici, CyberGuard devrait afficher une <strong>bannière rouge d'avertissement</strong>.
+      </p>
+      <p>⚠️ Attention : Utilisateurs de HTTPS - Ce test ne fonctionnera que si vous déployez cette page en HTTP.</p>
+      <div class="test-form">
+        <div class="form-group">
+          <label for="username">👤 Nom d'utilisateur :</label>
+          <input type="text" id="username" placeholder="Entrez votre pseudo">
+        </div>
+        <div class="form-group">
+          <label for="password">🔑 Mot de passe :</label>
+          <input type="password" id="password" placeholder="Entrez votre mot de passe">
+        </div>
+        <button type="submit">✅ Se connecter</button>
+      </div>
+      <div class="note">
+        <strong>💡 Conseil :</strong> Avec CyberGuard actif, vous devriez voir une bannière discrète en haut de cette page avertissant que la page est en HTTP.
+      </div>
+    </div>
+
+    <!-- Section 2 : Test des URLs Suspectes -->
+    <div class="section">
+      <h2>🔗 Liens de Test Simples</h2>
+      <p>
+        CyberGuard détecte certains domaines suspects. Cliquez sur l'extension pour voir comment elle 
+        analyse chaque lien. (Ces liens ne mènent nulle part - ils sont juste pour la démonstration)
+      </p>
+      <div class="link-list">
+        <a href="https://www.google.com" class="safe">✅ google.com (HTTPS - Sûr)</a>
+        <a href="https://g00gle.com" class="danger">🔴 g00gle.com (Look-alike dangereux)</a>
+        <a href="https://www.facebook.com" class="safe">✅ facebook.com (HTTPS - Sûr)</a>
+        <a href="https://f4cebook.com" class="danger">🔴 f4cebook.com (Look-alike dangereux)</a>
+        <a href="https://www.amazon.com" class="safe">✅ amazon.com (HTTPS - Sûr)</a>
+        <a href="https://amaz0n.com" class="danger">🔴 amaz0n.com (Look-alike dangereux)</a>
+        <a href="https://www.paypal.com" class="safe">✅ paypal.com (HTTPS - Sûr)</a>
+        <a href="https://paypa1.com" class="danger">🔴 paypa1.com (Look-alike dangereux)</a>
+      </div>
+    </div>
+
+    <!-- Section 3 : Info sur les Patterns Détectés -->
+    <div class="section">
+      <h2>🎯 Patterns de Détection Utilisés</h2>
+      <p>CyberGuard detecte les patterns suivants automatiquement :</p>
+      <div class="code-block">
+// Look-alikes (Contrefaçons)
+paypa[1l]\.com       (Paypal)
+g[0o]gle\.com        (Google)
+[0o]ff[1l]ce\.com    (Office)
+amaz[0o]n\.com       (Amazon)
+f[1l]cebook\.com     (Facebook)
+
+// Anomalies
+\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}  (IP addressar au lieu de domaine)
+[a-z0-9-]{30,}\.com  (Sous-domaines très longs)
+\.tk|\.ml|\.ga|\.cf  (TLDs gratuits suspects)
+      </div>
+      <div class="warning-box">
+        <strong>⚠️ Important :</strong> Ces patterns ne sont que des heuristiques. 
+        Des sites légitime pourraient ne pas être détectés, ou des faux positifs peuvent survenir.
+        Restez vigilant !
+      </div>
+    </div>
+
+    <!-- Section 4 : Protocoles HTTP vs HTTPS -->
+    <div class="section">
+      <h2>🔒 HTTP vs HTTPS</h2>
+      <p><strong>HTTP (Non sécurisé) :</strong> Les données ne sont pas chiffrées. Les pirates peuvent les intercepter.</p>
+      <p><strong>HTTPS (Sécurisé) :</strong> Les données sont chiffrées. Ils ne peuvent pas les voir.</p>
+      <div class="code-block">
+HTTP:  http://example.com          ❌ Non sécurisé
+HTTPS: https://example.com         ✅ Sécurisé (cherchez le cadenas 🔒)
+      </div>
+      <div class="note">
+        <strong>💡 Conseil :</strong> Sur une page HTTPS, CyberGuard affichera un badge "Sécurisé".
+      </div>
+    </div>
+
+    <!-- Section 5 : Comment Tester -->
+    <div class="section">
+      <h2>🧪 Comment Tester l'Extension</h2>
+      <ol style="margin-left: 20px;">
+        <li><strong>Installez CyberGuard</strong> via Firefox (about:debugging)</li>
+        <li><strong>Ouvrez cette page</strong> (ou n'importe quel site web)</li>
+        <li><strong>Cliquez sur l'icône 🛡️</strong> en haut à droite</li>
+        <li><strong>Observez la popup :</strong>
+          <ul style="margin-top: 8px;">
+            <li>✅ Le conseil du jour</li>
+            <li>✅ L'analyse du site actuel (URL protocol, risques)</li>
+            <li>✅ Le badge de sécurité (Sûr/Attention/Danger)</li>
+          </ul>
+        </li>
+        <li><strong>Vérifiez la bannière</strong> : Si la page est suspecte, une bannière s'affiche en haut</li>
+        <li><strong>Testez le formulaire</strong> (en HTTP) : Une alerte s'affichera sur le formulaire</li>
+      </ol>
+    </div>
+
+    <!-- Section 6 : FAQ -->
+    <div class="section">
+      <h2>❓ Questions Fréquentes</h2>
+      <div style="margin-bottom: 20px;">
+        <strong>Q: Où sont stockées mes données ?</strong>
+        <p style="margin-top: 8px;">R: Tout est stocké localement. Aucune donnée n'est envoyée à un serveur.</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <strong>Q: L'extension ralentit Firefox ?</strong>
+        <p style="margin-top: 8px;">R: Non, elle utilise très peu de ressources (< 5 MB RAM).</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <strong>Q: Puis-je ajouter mes propres conseils ?</strong>
+        <p style="margin-top: 8px;">R: Oui ! Éditez la liste `adviceList` dans popup.js.</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <strong>Q: L'extension est-elle open-source ?</strong>
+        <p style="margin-top: 8px;">R: Oui, tout le code est transparent et modifiable.</p>
+      </div>
+    </div>
+
+    <!-- Section 7 : Contact -->
+    <div class="section">
+      <h2>📞 Support</h2>
+      <p>
+        Cette extension a été créée à titre éducatif pour sensibiliser aux cyberménaçes.
+      </p>
+      <p>
+        📚 Consultez le <code>README.md</code> et <code>INSTALLATION_GUIDE.md</code> dans le dossier 
+        de l'extension pour plus de détails.
+      </p>
+      <div class="note">
+        <strong>🎓 Pour lycéens et étudiants :</strong> Cette extension vous aide à comprendre les risques 
+        en ligne et à adopter de bonnes pratiques de sécurité.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 40px; color: #cbd5e1;">
+      <p>CyberGuard v1.0 • Sensibilisation gratuite aux cyberattaques</p>
+      <p style="font-size: 12px; margin-top: 10px; opacity: 0.7;">Restez vigilant en ligne ! 🛡️</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberGuard - Conseil du Jour</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header avec logo -->
+    <header class="header">
+      <div class="header-content">
+        <span class="logo">🛡️</span>
+        <h1>CyberGuard</h1>
+      </div>
+      <div class="header-status">
+        <span class="status-badge" id="status-badge">Sécurisé</span>
+      </div>
+    </header>
+
+    <!-- Section conseil du jour -->
+    <section class="advice-section">
+      <h2>💡 Conseil du Jour</h2>
+      <div class="advice-card" id="advice-card">
+        <p id="advice-text">Chargement du conseil...</p>
+        <span class="advice-date" id="advice-date"></span>
+      </div>
+    </section>
+
+    <!-- Section sécurité de la page actuelle -->
+    <section class="page-security">
+      <h3>🔒 Sécurité de cette page</h3>
+      <div class="security-info" id="security-info">
+        <div class="info-row">
+          <span class="label">URL :</span>
+          <span class="value" id="current-url">-</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Protocole :</span>
+          <span class="value" id="protocol-status">-</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Risque détecté :</span>
+          <span class="value risk-level" id="risk-level">Aucun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boutons d'action -->
+    <section class="actions">
+      <button class="btn btn-primary" id="new-advice-btn">
+        🔄 Nouveau Conseil
+      </button>
+      <a href="https://cyberguard-awareness.com" target="_blank" class="btn btn-secondary">
+        📚 Plus d'infos
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Restez vigilant en ligne ! 🚨</p>
+      <p class="footer-small">CyberGuard v1.0 - Sensibilisation gratuite</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

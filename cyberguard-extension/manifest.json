@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "CyberGuard - Sensibilisation Cyberattaques",
+  "version": "1.0.0",
+  "description": "Extension de sensibilisation aux cyberattaques pour lycéens et étudiants. Affiche des conseils de sécurité et analyse la sécurité des pages web.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CyberGuard - Conseil de sécurité du jour",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "48": "icons/icon-48.svg",
+      "128": "icons/icon-128.svg"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "48": "icons/icon-48.svg",
+    "128": "icons/icon-128.svg"
+  }
+}
